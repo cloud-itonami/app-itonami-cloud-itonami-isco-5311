@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-5311
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.childcarepracticeisco5311.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-5311")
+  (:iri-base "https://itonami.cloud/ns/child-care-practice-isco-5311#")
+
+  (class :child-care-practice-isco-5311/CaregiverActor
+    (:extends [:kotoba/Resource])
+    (:implements [:child-care-practice-isco-5311/DomainGovernedArtifact])
+    (:primary-key :child-care-practice-isco-5311/entityId)
+    (:required [:child-care-practice-isco-5311/entityId :child-care-practice-isco-5311/actorId :child-care-practice-isco-5311/displayName :child-care-practice-isco-5311/licenseNumber :child-care-practice-isco-5311/isActive :child-care-practice-isco-5311/lastVerifiedAt])
+    (:invariant "Every CareSession.isGovernorApproved must be true before startedAt is set; no ActionType targeting CareSession may bypass governor approval.")
+    (:meaning "Enforces that no care session or high-risk action proceeds without explicit Child Care Governor approval."))
+
+  (class :child-care-practice-isco-5311/ActivityAssistRobot
+    (:extends [:kotoba/Resource])
+    (:implements [:child-care-practice-isco-5311/DomainGovernedArtifact])
+    (:primary-key :child-care-practice-isco-5311/entityId)
+    (:required [:child-care-practice-isco-5311/entityId :child-care-practice-isco-5311/robotId :child-care-practice-isco-5311/modelCode :child-care-practice-isco-5311/batteryLevel :child-care-practice-isco-5311/isOperational :child-care-practice-isco-5311/lastMaintenanceAt])
+    (:invariant "An ActivityAssistRobot may only be operational within a CareSession that has at least one linked CaregiverActor; unsupervised robot operatio")
+    (:meaning "Guarantees the activity-assist robot operates only alongside a supervising adult, never independently."))
+
+  (class :child-care-practice-isco-5311/CareSession
+    (:extends [:kotoba/Resource])
+    (:implements [:child-care-practice-isco-5311/DomainGovernedArtifact])
+    (:primary-key :child-care-practice-isco-5311/entityId)
+    (:required [:child-care-practice-isco-5311/entityId :child-care-practice-isco-5311/sessionId :child-care-practice-isco-5311/startedAt :child-care-practice-isco-5311/endedAt :child-care-practice-isco-5311/childCount :child-care-practice-isco-5311/isGovernorApproved])
+    (:invariant "Once a SafetyRecord is created, its eventDescription, severityLevel, and loggedAt fields are immutable; only isResolved may transition from")
+    (:meaning "Ensures safety records are append-only audit entries that cannot be modified or deleted."))
+
+  (class :child-care-practice-isco-5311/SupplyItem
+    (:extends [:kotoba/Resource])
+    (:implements [:child-care-practice-isco-5311/DomainGovernedArtifact])
+    (:primary-key :child-care-practice-isco-5311/entityId)
+    (:required [:child-care-practice-isco-5311/entityId :child-care-practice-isco-5311/itemId :child-care-practice-isco-5311/itemName :child-care-practice-isco-5311/quantity :child-care-practice-isco-5311/isConsumable :child-care-practice-isco-5311/lastRestockedAt])
+    (:invariant "SupplyItem.quantity must never go below zero; every restock-supply-item action must increment quantity by a positive integer delta.")
+    (:meaning "Maintains accurate stock tracking for consumable supplies used during care activities."))
+
+  (class :child-care-practice-isco-5311/SafetyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:child-care-practice-isco-5311/DomainGovernedArtifact])
+    (:primary-key :child-care-practice-isco-5311/entityId)
+    (:required [:child-care-practice-isco-5311/entityId :child-care-practice-isco-5311/recordId :child-care-practice-isco-5311/eventDescription :child-care-practice-isco-5311/severityLevel :child-care-practice-isco-5311/isResolved :child-care-practice-isco-5311/loggedAt])
+    (:invariant "At any point during a CareSession, the count of children in a linked CareArea must not exceed CareArea.maxOccupancy.")
+    (:meaning "Prevents over-occupancy of designated care areas beyond safe capacity."))
+
+  (class :child-care-practice-isco-5311/CareArea
+    (:extends [:kotoba/Resource])
+    (:implements [:child-care-practice-isco-5311/DomainGovernedArtifact])
+    (:primary-key :child-care-practice-isco-5311/entityId)
+    (:required [:child-care-practice-isco-5311/entityId :child-care-practice-isco-5311/areaId :child-care-practice-isco-5311/areaName :child-care-practice-isco-5311/maxOccupancy :child-care-practice-isco-5311/isMonitored :child-care-practice-isco-5311/lastInspectedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A designated physical space monitored by the activity-assist robot for child safety and activity compliance."))
+
+  (relation :child-care-practice-isco-5311/supervisesSession
+    (:from :child-care-practice-isco-5311/CaregiverActor)
+    (:to :child-care-practice-isco-5311/CareSession)
+    (:foreign-key :child-care-practice-isco-5311/entityId))
+
+  (relation :child-care-practice-isco-5311/operatesInArea
+    (:from :child-care-practice-isco-5311/ActivityAssistRobot)
+    (:to :child-care-practice-isco-5311/CareArea)
+    (:foreign-key :child-care-practice-isco-5311/entityId))
+
+  (relation :child-care-practice-isco-5311/consumesSupply
+    (:from :child-care-practice-isco-5311/CareSession)
+    (:to :child-care-practice-isco-5311/SupplyItem)
+    (:foreign-key :child-care-practice-isco-5311/entityId))
+
+  (relation :child-care-practice-isco-5311/logsSafetyEvent
+    (:from :child-care-practice-isco-5311/CareSession)
+    (:to :child-care-practice-isco-5311/SafetyRecord)
+    (:foreign-key :child-care-practice-isco-5311/entityId))
+
+  (relation :child-care-practice-isco-5311/assignedToArea
+    (:from :child-care-practice-isco-5311/CaregiverActor)
+    (:to :child-care-practice-isco-5311/CareArea)
+    (:foreign-key :child-care-practice-isco-5311/entityId))
+
+  (action :child-care-practice-isco-5311/approve-care-session
+    (:target :child-care-practice-isco-5311/CareSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Child Care Governor gates and approves a proposed care session before it may begin."))
+
+  (action :child-care-practice-isco-5311/restock-supply-item
+    (:target :child-care-practice-isco-5311/SupplyItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Robot-assisted or manual replenishment of a supply item's stock quantity."))
+
+  (action :child-care-practice-isco-5311/log-safety-event
+    (:target :child-care-practice-isco-5311/SafetyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a safety-relevant observation or incident during a care session."))
+
+  (action :child-care-practice-isco-5311/deactivate-caregiver-actor
+    (:target :child-care-practice-isco-5311/CaregiverActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a caregiver as inactive, preventing them from proposing new actions."))
+
+  (action :child-care-practice-isco-5311/run-robot-precheck
+    (:target :child-care-practice-isco-5311/ActivityAssistRobot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute automated safety and operational checks before the robot begins assisting."))
+
+)
