@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-531-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco5311",
+  "ontologySha256": "ae5619dfc9ea6bbdb7223187f263cd47097e3206de3ccff232d6680df3fa970a",
+  "ontologyMetadataSha256": "f668bd1b04bddbbc65fa6b4551b5b07d65ee7c38efdd21bea59a6c10843db028",
+  "sdkTreeSha256": "5012808c1abb01cf2470bd711bad719ad02f062bc90b50eeb9f54d406dc9b423",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ae20d5951c56535b05c7b1de4b774f90d16c23ce80d457695004b50bb85885dd"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9c7e58296ee0450fceddd9c025a55a60639ce1fcef57b984b59cc149e33f416a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3777a5cb63b66054244e3ae6dcc0ecdbb078d8b9a28fdda48d4ab32a19583080"
+    },
+    {
+      "path": "sdk/ontology/actions/approveCareSession.ts",
+      "sha256": "3d23ea8cd09de9c1529eb6fae2a404141b86bb6ac6ff8e2e2e7450cc7713b98a"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateCaregiverActor.ts",
+      "sha256": "46c43f7a0bf0c3cf841d4d7119242b257ec929c11c99864aaa2fe3eb86b93c94"
+    },
+    {
+      "path": "sdk/ontology/actions/logSafetyEvent.ts",
+      "sha256": "eb4276cc8f0543ab74161a0dd9dd39169fb44cce9c04ff439b2357bed7fe3766"
+    },
+    {
+      "path": "sdk/ontology/actions/restockSupplyItem.ts",
+      "sha256": "14e591399fa71e475ebe17988d9b08b8edf430ccdfc43f88cad66fa05a2768fd"
+    },
+    {
+      "path": "sdk/ontology/actions/runRobotPrecheck.ts",
+      "sha256": "027b836e7a7c7bb1a28385b12248aa64b924fd68034ff64be8627e4f56067c53"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "4a6f0c0e49270c0c46414b7f42b0a1517db5e7326b59c005b2a1d46dda3c2898"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "09cf9c03283f0f5237f5872235a7f5d5ec8dc2dbf9fa8dcc1b31e40977ad7cc2"
+    },
+    {
+      "path": "sdk/ontology/objects/ActivityAssistRobot.ts",
+      "sha256": "825a019f731a18ab0b12b964702859aa57096bdd76efbc57096ff41e974315cc"
+    },
+    {
+      "path": "sdk/ontology/objects/CareArea.ts",
+      "sha256": "c64c63af498125ff27be1785a687bd90b4435fae6299ccdb3598c8c8d2f8758f"
+    },
+    {
+      "path": "sdk/ontology/objects/CareSession.ts",
+      "sha256": "458a92fb7b816d93aab8b2648e6f55094c31916cfa1e213ecc6eb81405cf9f15"
+    },
+    {
+      "path": "sdk/ontology/objects/CaregiverActor.ts",
+      "sha256": "979f75c219b3f6bd6cfe68a2b6afbacba2331c1ab1af37d08999421bcfe6d5eb"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyRecord.ts",
+      "sha256": "9a85a38399ac1313ee05f4b23decf2a50d670ae888ec45e4500f124278f6491b"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyItem.ts",
+      "sha256": "4f0024c06059e0735bb518b69f16a47b77cadcd3148145ea19e365f7003b469c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
