@@ -1,22 +1,16 @@
-export {
-  approveCareSession,
-  deactivateCaregiverActor,
-  logSafetyEvent,
-  restockSupplyItem,
-  runRobotPrecheck,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ActivityAssistRobot,
-  CareArea,
-  CaregiverActor,
-  CareSession,
-  SafetyRecord,
-  SupplyItem,
+  RepositoryAnchor,
+  Isco5311ConceptNode,
+  Isco5311CrosswalkEdge,
+  Isco5311Receipt,
+  Isco5311SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
