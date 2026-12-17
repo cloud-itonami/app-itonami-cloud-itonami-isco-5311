@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ActivityAssistRobot } from './ActivityAssistRobot.js';
-import type { CaregiverActor } from './CaregiverActor.js';
+import type { Isco5311SchemeEntry } from './Isco5311SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CareArea {
+export namespace Isco5311Receipt {
   export type PropertyKeys =
-    | 'areaId'
-    | 'areaName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMonitored'
-    | 'lastInspectedAt'
-    | 'maxOccupancy'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedCaregiver: $SingleLinkAccessor<CaregiverActor>;
-    readonly operatingArea: $SingleLinkAccessor<ActivityAssistRobot>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco5311SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AreaId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly areaId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AreaName'
-     */
-    readonly areaName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +58,6 @@ export namespace CareArea {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,21 +70,39 @@ export namespace CareArea {
     /**
      *   property status: active
      *
-     *   display name: 'IsMonitored'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isMonitored: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastInspectedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MaxOccupancy'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly maxOccupancy: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace CareArea {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CareArea, CareArea.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5311Receipt, Isco5311Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareArea.Props = keyof CareArea.Props,
-  > = $Osdk.Instance<CareArea, OPTIONS, K>;
+    K extends keyof Isco5311Receipt.Props = keyof Isco5311Receipt.Props,
+  > = $Osdk.Instance<Isco5311Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareArea.Props = keyof CareArea.Props,
+    K extends keyof Isco5311Receipt.Props = keyof Isco5311Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CareArea extends $ObjectTypeDefinition {
+export interface Isco5311Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CareArea';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco5311Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CareArea.ObjectSet;
-    props: CareArea.Props;
-    linksType: CareArea.Links;
-    strictProps: CareArea.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CareArea';
-    description: 'A designated physical space monitored by the activity-assist robot for child safety and activity compliance.';
-    displayName: 'Care Area';
+    objectSet: Isco5311Receipt.ObjectSet;
+    props: Isco5311Receipt.Props;
+    linksType: Isco5311Receipt.Links;
+    strictProps: Isco5311Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco5311Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-5311.';
+    displayName: 'ISCO-5311 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,24 @@ export interface CareArea extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedCaregiver: $ObjectMetadata.Link<CaregiverActor, false>;
-      operatingArea: $ObjectMetadata.Link<ActivityAssistRobot, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco5311SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AreaId'
+       *   display name: 'CanonicalTargetId'
        */
-      areaId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AreaName'
-       */
-      areaName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +193,6 @@ export interface CareArea extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +205,39 @@ export interface CareArea extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMonitored'
+       *   display name: 'OntologyVerificationState'
        */
-      isMonitored: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectedAt'
+       *   display name: 'ReceiptId'
        */
-      lastInspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxOccupancy'
+       *   display name: 'RepositoryAnchorId'
        */
-      maxOccupancy: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface CareArea extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CareArea';
+    rid: 'ri.Isco5311Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CareArea = {
+export const Isco5311Receipt = {
   type: 'object',
-  apiName: 'CareArea',
+  apiName: 'Isco5311Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CareArea',
+    rid: 'ri.Isco5311Receipt',
   },
-} satisfies CareArea & { internalDoNotUseMetadata: { rid: string } } as CareArea;
+} satisfies Isco5311Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco5311Receipt;

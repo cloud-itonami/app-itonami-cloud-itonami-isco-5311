@@ -1,5 +1,3 @@
-export { approveCareSession } from './actions/approveCareSession.js';
-export { deactivateCaregiverActor } from './actions/deactivateCaregiverActor.js';
-export { logSafetyEvent } from './actions/logSafetyEvent.js';
-export { restockSupplyItem } from './actions/restockSupplyItem.js';
-export { runRobotPrecheck } from './actions/runRobotPrecheck.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
